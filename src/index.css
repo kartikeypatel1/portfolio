@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-bg: #0a0a0a;
+  --color-brand-surface: #151515;
+  --color-brand-surface-hover: #1c1c1c;
+  --color-brand-border: #2a2a2a;
+  --color-brand-accent: #3b82f6;
+  --color-brand-text: #ffffff;
+  --color-brand-muted: #8a8a8a;
+  
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--color-brand-bg);
+  color: var(--color-brand-text);
+  font-family: var(--font-sans);
+  margin: 0;
+  padding: 0;
+}
+
+/* Optional: Custom utility for thin horizontal marquees if we don't want to use Framer Motion for it */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+}
