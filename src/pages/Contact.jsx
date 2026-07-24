@@ -9,16 +9,39 @@ export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-    // Simulate an API call
-    setTimeout(() => {
+    setSubmitStatus(null);
+    
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: "71f04aef-1d7c-46e5-8c50-2aee9c7528aa",
+          name: formData.name,
+          email: formData.email,
+          subject: formData.subject,
+          message: formData.message,
+        }),
+      });
+      const result = await response.json();
+      if (result.success) {
+        setSubmitStatus('success');
+        setFormData({ name: '', email: '', subject: '', message: '' });
+      } else {
+        setSubmitStatus('error');
+      }
+    } catch (error) {
+      setSubmitStatus('error');
+    } finally {
       setIsSubmitting(false);
-      setSubmitStatus('success');
-      setFormData({ name: '', email: '', subject: '', message: '' });
       setTimeout(() => setSubmitStatus(null), 3000);
-    }, 1500);
+    }
   };
 
   return (
@@ -116,7 +139,7 @@ export default function Contact() {
             <textarea aria-label="Message" value={formData.message} onChange={(e) => setFormData({...formData, message: e.target.value})} placeholder="Your Message *" required rows="5" className="w-full bg-transparent text-brand-text focus:outline-none placeholder-brand-muted text-sm resize-none" />
           </div>
           <button type="submit" disabled={isSubmitting} className="bg-brand-surface border border-brand-border text-brand-text px-8 py-3 rounded-xl font-medium hover:bg-brand-surface-hover transition-colors mt-4 disabled:opacity-50">
-            {isSubmitting ? 'Sending...' : submitStatus === 'success' ? 'Message Sent!' : 'Send Message'}
+            {isSubmitting ? 'Sending...' : submitStatus === 'success' ? 'Message Sent!' : submitStatus === 'error' ? 'Failed to Send' : 'Send Message'}
           </button>
         </form>
       </BentoCard>

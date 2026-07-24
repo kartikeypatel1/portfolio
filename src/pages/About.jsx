@@ -85,28 +85,16 @@ export default function About() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
               {
-                title: 'Cloud Architecting - Training Badge',
-                issuer: 'AWS Academy Graduate',
-                date: '2025',
-                image: '/certificates/1727882354002-certificate.png'
-              },
-              {
                 title: 'Generative AI Professional',
-                issuer: 'Oracle Cloud Infrastructure 2025',
-                date: '2025',
-                image: '/certificates/oracle genai.pdf'
-              },
-              {
-                title: 'Enterprise Design Thinking Practitioner',
-                issuer: 'IBM',
+                issuer: 'Oracle Cloud Infrastructure',
                 date: '2024',
-                image: null // Add image path when available
+                image: '/certificates/oracle gen ai.png'
               },
               {
                 title: 'Python for Data Science',
                 issuer: 'NPTEL',
                 date: '2024',
-                image: '/certificates/2300320130130 KartikeyPatel.pdf'
+                image: '/certificates/python for data science.png'
               },
               {
                 title: 'Complete Python',
@@ -115,10 +103,28 @@ export default function About() {
                 image: '/certificates/python certificate by guvi.png'
               },
               {
-                title: '2 Stars & 260+ Problems',
-                issuer: 'CodeChef & LeetCode',
+                title: 'Web Development',
+                issuer: 'IBM',
                 date: '2024',
-                image: null
+                image: '/certificates/web development.png'
+              },
+              {
+                title: 'HTML',
+                issuer: 'Certification',
+                date: '2024',
+                image: '/certificates/HTML.png'
+              },
+              {
+                title: 'Hack2skill',
+                issuer: 'Hackathon / Event',
+                date: '2024',
+                image: '/certificates/Hack2skill-Certificate.png'
+              },
+              {
+                title: 'Introduction to Data Science',
+                issuer: 'Course',
+                date: '2024',
+                image: '/certificates/introduction to data science.png'
               }
             ].map((cert, idx) => (
               <div key={idx} className="bg-brand-bg border border-brand-border rounded-2xl p-6 transition-colors duration-200 hover:border-brand-accent group">
