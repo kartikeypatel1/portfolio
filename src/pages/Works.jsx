@@ -51,8 +51,8 @@ const allProjects = [
     description: 'Dark-themed bento-grid developer portfolio built with React, Vite, and Tailwind CSS.',
     image: portfolioGridImg,
     techStack: ['React', 'Vite', 'Tailwind CSS'],
-    codeLink: '#',
-    liveDemoLink: '#'
+    codeLink: 'https://github.com/kartikeypatel1/portfolio',
+    liveDemoLink: 'https://kartikeypatell.netlify.app/'
   }
 ];
 

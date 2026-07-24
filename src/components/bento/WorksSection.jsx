@@ -4,6 +4,7 @@ import storyStudioImg from '../../assets/storyStudio.png';
 import calculatorImg from '../../assets/calculator.png';
 import razorpayImg from '../../assets/razorpay.png';
 import gitpetImg from '../../assets/gitpet.png';
+import portfolioGridImg from '../../assets/portfoliogrid.png';
 import ProjectModal from '../ProjectModal';
 
 const projects = [
@@ -42,6 +43,15 @@ const projects = [
     techStack: ['HTML', 'Tailwind CSS'],
     codeLink: '#',
     liveDemoLink: '#'
+  },
+  {
+    title: 'Portfolio Grid',
+    category: 'Web Design',
+    description: 'Dark-themed bento-grid developer portfolio built with React, Vite, and Tailwind CSS.',
+    image: portfolioGridImg,
+    techStack: ['React', 'Vite', 'Tailwind CSS'],
+    codeLink: 'https://github.com/kartikeypatel1/portfolio',
+    liveDemoLink: 'https://kartikeypatell.netlify.app/'
   }
 ];
 
