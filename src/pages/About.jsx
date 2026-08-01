@@ -85,6 +85,18 @@ export default function About() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
               {
+                title: 'Enterprise Design Thinking Practitioner',
+                issuer: 'IBM',
+                date: '2025',
+                image: '/certificates/Enterprise design thinking.png'
+              },
+              {
+                title: 'Cloud Architect Badge',
+                issuer: 'AWS',
+                date: '2025',
+                image: '/certificates/cloud architech badge.png'
+              },
+              {
                 title: 'Generative AI Professional',
                 issuer: 'Oracle Cloud Infrastructure',
                 date: '2024',
@@ -130,7 +142,7 @@ export default function About() {
               <div key={idx} className="bg-brand-bg border border-brand-border rounded-2xl p-6 transition-colors duration-200 hover:border-brand-accent group">
                 <h4 className="text-brand-text font-bold text-lg mb-1 group-hover:text-brand-accent transition-colors">{cert.title}</h4>
                 <p className="text-brand-muted text-sm mb-4">{cert.issuer}</p>
-                <button 
+                <button
                   onClick={() => setSelectedCertificate(cert)}
                   className="text-brand-accent text-sm font-medium hover:underline inline-flex items-center gap-1"
                 >
@@ -166,10 +178,10 @@ export default function About() {
         </div>
       </div>
 
-      <CertificateModal 
-        isOpen={!!selectedCertificate} 
-        onClose={() => setSelectedCertificate(null)} 
-        certificate={selectedCertificate} 
+      <CertificateModal
+        isOpen={!!selectedCertificate}
+        onClose={() => setSelectedCertificate(null)}
+        certificate={selectedCertificate}
       />
     </motion.div>
   );

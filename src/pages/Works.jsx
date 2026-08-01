@@ -72,24 +72,39 @@ export default function Works() {
         <span className="text-2xl text-brand-muted opacity-50">❋</span>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
         {allProjects.map((project, idx) => (
-          <div key={idx} onClick={() => setSelectedProject(project)} className="group cursor-pointer bg-brand-surface border border-brand-border rounded-3xl p-6 transition-colors duration-200 hover:bg-brand-surface-hover hover:border-brand-text/20 overflow-hidden flex flex-col justify-between min-h-[350px]">
-            <div className="mb-6 h-48 bg-brand-border rounded-xl flex items-center justify-center overflow-hidden">
+          <div 
+            key={idx} 
+            onClick={() => setSelectedProject(project)} 
+            className="group cursor-pointer break-inside-avoid bg-brand-surface border border-brand-border rounded-[32px] p-4 transition-all duration-300 hover:bg-brand-surface-hover hover:border-brand-text/30 flex flex-col mb-6"
+          >
+            <div className="mb-5 bg-brand-border rounded-[24px] flex items-center justify-center overflow-hidden">
               {project.image ? (
-                <img src={project.image} alt={project.title} className="w-full h-full object-cover" />
+                <img 
+                  src={project.image} 
+                  alt={project.title} 
+                  className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" 
+                />
               ) : (
-                <span className="text-brand-muted text-xs">{project.title} Preview</span>
+                <div className="aspect-video flex items-center justify-center w-full">
+                  <span className="text-brand-muted text-xs">{project.title} Preview</span>
+                </div>
               )}
             </div>
             
-            <div className="relative">
-              <span className="text-[11px] font-bold tracking-widest text-brand-muted uppercase mb-2 block">{project.category}</span>
-              <h3 className="text-xl font-semibold text-brand-text mb-2">{project.title}</h3>
-              <p className="text-brand-muted text-sm line-clamp-2">{project.description}</p>
+            <div className="flex items-center justify-between px-2 pb-2">
+              <div className="flex flex-col pr-4">
+                <span className="text-[10px] font-bold tracking-widest text-brand-muted uppercase mb-1 block">
+                  {project.category}
+                </span>
+                <h3 className="text-lg font-semibold text-brand-text">
+                  {project.title}
+                </h3>
+              </div>
               
-              <div className="absolute top-0 right-0 w-8 h-8 rounded-full border border-brand-border flex items-center justify-center text-brand-muted transition-all duration-200 group-hover:text-brand-text group-hover:border-brand-text group-hover:rotate-45">
-                <FiArrowUpRight className="text-sm" />
+              <div className="w-10 h-10 rounded-full border border-brand-border flex items-center justify-center text-brand-muted transition-all duration-300 group-hover:text-brand-text group-hover:border-brand-text shrink-0">
+                <FiArrowUpRight className="text-lg transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </div>
             </div>
           </div>
