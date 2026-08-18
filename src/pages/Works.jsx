@@ -24,8 +24,8 @@ const allProjects = [
     description: 'AI-powered storytelling platform, multi-scene narrative generation with AI illustrations. React, Node.js, MongoDB, Express, Tailwind CSS. Feb 2026.',
     image: storyStudioImg,
     techStack: ['React', 'Node.js', 'MongoDB', 'Express', 'Tailwind CSS'],
-    codeLink: '#',
-    liveDemoLink: '#'
+    codeLink: 'https://github.com/kartikeypatel1/StoryStudio',
+    liveDemoLink: 'https://text-to-story-generator-sepia.vercel.app/'
   },
   {
     title: 'CalcPro',
@@ -33,8 +33,8 @@ const allProjects = [
     description: 'Interactive multi-operation calculator web app with clean UI. React, Tailwind. Mar 2026.',
     image: calculatorImg,
     techStack: ['React', 'Tailwind CSS', 'JavaScript'],
-    codeLink: '#',
-    liveDemoLink: '#'
+    codeLink: 'https://github.com/kartikeypatel1/CalcPro',
+    liveDemoLink: 'https://advanced-calcpro.netlify.app/'
   },
   {
     title: 'RazorPay Clone',
@@ -42,8 +42,8 @@ const allProjects = [
     description: 'Responsive landing page clone replicating Razorpay\'s UI, reusable Tailwind components. HTML, Tailwind CSS. Jul 2025.',
     image: razorpayImg,
     techStack: ['HTML', 'Tailwind CSS'],
-    codeLink: '#',
-    liveDemoLink: '#'
+    codeLink: 'https://github.com/kartikeypatel1/RazorPayClone_using_Tailwind',
+    liveDemoLink: 'https://razorpayy-clonee.netlify.app/'
   },
   {
     title: 'Portfolio Grid',
@@ -74,17 +74,17 @@ export default function Works() {
 
       <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
         {allProjects.map((project, idx) => (
-          <div 
-            key={idx} 
-            onClick={() => setSelectedProject(project)} 
+          <div
+            key={idx}
+            onClick={() => setSelectedProject(project)}
             className="group cursor-pointer break-inside-avoid bg-brand-surface border border-brand-border rounded-[32px] p-4 transition-all duration-300 hover:bg-brand-surface-hover hover:border-brand-text/30 flex flex-col mb-6"
           >
             <div className="mb-5 bg-brand-border rounded-[24px] flex items-center justify-center overflow-hidden">
               {project.image ? (
-                <img 
-                  src={project.image} 
-                  alt={project.title} 
-                  className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" 
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               ) : (
                 <div className="aspect-video flex items-center justify-center w-full">
@@ -92,7 +92,7 @@ export default function Works() {
                 </div>
               )}
             </div>
-            
+
             <div className="flex items-center justify-between px-2 pb-2">
               <div className="flex flex-col pr-4">
                 <span className="text-[10px] font-bold tracking-widest text-brand-muted uppercase mb-1 block">
@@ -102,7 +102,7 @@ export default function Works() {
                   {project.title}
                 </h3>
               </div>
-              
+
               <div className="w-10 h-10 rounded-full border border-brand-border flex items-center justify-center text-brand-muted transition-all duration-300 group-hover:text-brand-text group-hover:border-brand-text shrink-0">
                 <FiArrowUpRight className="text-lg transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </div>
@@ -111,10 +111,10 @@ export default function Works() {
         ))}
       </div>
 
-      <ProjectModal 
-        isOpen={!!selectedProject} 
-        onClose={() => setSelectedProject(null)} 
-        project={selectedProject} 
+      <ProjectModal
+        isOpen={!!selectedProject}
+        onClose={() => setSelectedProject(null)}
+        project={selectedProject}
       />
     </motion.div>
   );
