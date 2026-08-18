@@ -1,7 +1,7 @@
 import React from 'react';
 import BentoCard from './BentoCard';
 import { FiDownloadCloud } from 'react-icons/fi';
-import resumePdf from '../../assets/kartikeypatel-GS.pdf';
+import resumePdf from '../../assets/ResumeKartikey.pdf';
 
 export default function CVCard() {
   const handleDownload = () => {
