@@ -52,7 +52,7 @@ export default function Services() {
           <BentoCard>
             <h3 className="text-sm font-bold tracking-widest text-brand-text uppercase mb-4">Backend</h3>
             <p className="text-brand-muted text-sm leading-relaxed">
-              Building robust APIs and server-side logic using Node.js, Express, or FastAPI. Ensuring secure and scalable data flow.
+              Building robust APIs and server-side logic using Node.js and Express. Ensuring secure and scalable data flow.
             </p>
           </BentoCard>
           <BentoCard>

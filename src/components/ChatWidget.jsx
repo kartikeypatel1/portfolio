@@ -68,9 +68,10 @@ export default function ChatWidget() {
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         onClick={() => setIsOpen(true)}
-        className={`fixed bottom-6 right-6 p-4 rounded-full bg-brand-accent text-white shadow-lg hover:shadow-xl transition-all z-50 flex items-center justify-center ${isOpen ? 'hidden' : 'flex'}`}
+        className={`fixed bottom-6 right-6 px-6 py-4 rounded-full bg-brand-accent text-white shadow-lg hover:shadow-xl transition-all z-50 flex items-center justify-center gap-2 font-medium ${isOpen ? 'hidden' : 'flex'}`}
       >
         <MessageSquare size={24} />
+        <span>Chat now</span>
       </motion.button>
 
       {/* Chat Window */}

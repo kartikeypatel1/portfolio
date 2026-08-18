@@ -22,7 +22,7 @@ export default function HeroCard() {
           Kartikey <br /> Patel
         </h1>
         <p className="text-brand-muted text-sm leading-relaxed">
-          B.Tech IT student building full-stack, AI-powered web apps — from React interfaces to FastAPI backends.
+          B.Tech IT student building full-stack, AI-powered web apps.
         </p>
       </div>
     </BentoCard>

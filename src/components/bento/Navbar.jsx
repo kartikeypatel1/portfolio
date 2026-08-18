@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
-import { FiMenu, FiX } from 'react-icons/fi';
+import { FiMenu, FiX, FiSun, FiMoon } from 'react-icons/fi';
 import { Link, NavLink } from 'react-router-dom';
+import { useTheme } from '../ThemeProvider';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const { theme, toggleTheme } = useTheme();
 
   return (
     <nav className="flex items-center justify-between py-6 max-w-7xl mx-auto px-4 lg:px-0 text-brand-text">
@@ -25,19 +27,34 @@ export default function Navbar() {
       </div>
 
       {/* Desktop Button */}
-      <div className="hidden md:flex flex-1 justify-end">
+      <div className="hidden md:flex flex-1 justify-end items-center space-x-4">
+        <button
+          onClick={toggleTheme}
+          className="p-2 rounded-full bg-brand-surface hover:bg-brand-surface-hover text-brand-text transition-colors border border-brand-border"
+          aria-label="Toggle theme"
+        >
+          {theme === 'dark' ? <FiSun className="text-xl" /> : <FiMoon className="text-xl" />}
+        </button>
         <Link to="/contact" className="bg-brand-surface hover:bg-brand-surface-hover border border-brand-border text-brand-text px-6 py-2 rounded-full font-medium transition-colors inline-block whitespace-nowrap">
           Let's talk
         </Link>
       </div>
 
-      {/* Mobile Hamburger */}
-      <button 
-        className="md:hidden text-2xl text-brand-text"
-        onClick={() => setIsOpen(!isOpen)}
-      >
-        {isOpen ? <FiX /> : <FiMenu />}
-      </button>
+      {/* Mobile Hamburger & Theme Toggle */}
+      <div className="md:hidden flex items-center space-x-4">
+        <button
+          onClick={toggleTheme}
+          className="p-2 rounded-full bg-brand-surface text-brand-text border border-brand-border"
+        >
+          {theme === 'dark' ? <FiSun /> : <FiMoon />}
+        </button>
+        <button 
+          className="text-2xl text-brand-text"
+          onClick={() => setIsOpen(!isOpen)}
+        >
+          {isOpen ? <FiX /> : <FiMenu />}
+        </button>
+      </div>
 
       {/* Mobile Menu */}
       {isOpen && (
