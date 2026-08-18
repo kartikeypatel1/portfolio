@@ -9,6 +9,7 @@ import Works from './pages/Works';
 import Services from './pages/Services';
 import Contact from './pages/Contact';
 import WelcomeModal from './components/WelcomeModal';
+import ChatWidget from './components/ChatWidget';
 
 function App() {
   return (
@@ -28,6 +29,7 @@ function App() {
         </main>
 
         <Footer />
+        <ChatWidget />
       </div>
     </BrowserRouter>
   );
