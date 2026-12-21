@@ -1,60 +1,8 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FiArrowUpRight } from 'react-icons/fi';
-import storyStudioImg from '../assets/storyStudio.png';
-import calculatorImg from '../assets/calculator.png';
-import razorpayImg from '../assets/razorpay.png';
-import portfolioGridImg from '../assets/portfoliogrid.png';
-import gitpetImg from '../assets/gitpet.png';
+import { FiArrowUpRight, FiGithub } from 'react-icons/fi';
+import { projects as allProjects } from '../data/projects';
 import ProjectModal from '../components/ProjectModal';
-
-const allProjects = [
-  {
-    title: 'GitPet',
-    category: 'VS Code Extension',
-    description: 'A virtual pet extension for VS Code that lives in your sidebar and grows as you code and make Git commits.',
-    image: gitpetImg,
-    techStack: ['TypeScript', 'VS Code API', 'CSS'],
-    codeLink: 'https://github.com/kartikeypatel1/gitpet',
-    liveDemoLink: 'https://github.com/kartikeypatel1/gitpet'
-  },
-  {
-    title: 'StoryStudio',
-    category: 'AI Web App',
-    description: 'AI-powered storytelling platform, multi-scene narrative generation with AI illustrations. React, Node.js, MongoDB, Express, Tailwind CSS. Feb 2026.',
-    image: storyStudioImg,
-    techStack: ['React', 'Node.js', 'MongoDB', 'Express', 'Tailwind CSS'],
-    codeLink: 'https://github.com/kartikeypatel1/StoryStudio',
-    liveDemoLink: 'https://text-to-story-generator-sepia.vercel.app/'
-  },
-  {
-    title: 'CalcPro',
-    category: 'Web App',
-    description: 'Interactive multi-operation calculator web app with clean UI. React, Tailwind. Mar 2026.',
-    image: calculatorImg,
-    techStack: ['React', 'Tailwind CSS', 'JavaScript'],
-    codeLink: 'https://github.com/kartikeypatel1/CalcPro',
-    liveDemoLink: 'https://advanced-calcpro.netlify.app/'
-  },
-  {
-    title: 'RazorPay Clone',
-    category: 'Landing Page',
-    description: 'Responsive landing page clone replicating Razorpay\'s UI, reusable Tailwind components. HTML, Tailwind CSS. Jul 2025.',
-    image: razorpayImg,
-    techStack: ['HTML', 'Tailwind CSS'],
-    codeLink: 'https://github.com/kartikeypatel1/RazorPayClone_using_Tailwind',
-    liveDemoLink: 'https://razorpayy-clonee.netlify.app/'
-  },
-  {
-    title: 'Portfolio Grid',
-    category: 'Web Design',
-    description: 'Dark-themed bento-grid developer portfolio built with React, Vite, and Tailwind CSS.',
-    image: portfolioGridImg,
-    techStack: ['React', 'Vite', 'Tailwind CSS'],
-    codeLink: 'https://github.com/kartikeypatel1/portfolio',
-    liveDemoLink: 'https://kartikeypatell.netlify.app/'
-  }
-];
 
 export default function Works() {
   const [selectedProject, setSelectedProject] = useState(null);
@@ -84,11 +32,22 @@ export default function Works() {
                 <img
                   src={project.image}
                   alt={project.title}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               ) : (
-                <div className="aspect-video flex items-center justify-center w-full">
-                  <span className="text-brand-muted text-xs">{project.title} Preview</span>
+                <div className={`aspect-video w-full bg-gradient-to-br ${project.accent || 'from-brand-accent/20 to-transparent'} bg-brand-bg p-6 flex flex-col justify-between`}>
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-full bg-brand-surface border border-brand-border text-brand-muted">
+                      {project.category}
+                    </span>
+                    <FiGithub className="text-brand-muted group-hover:text-brand-accent transition-colors text-lg" />
+                  </div>
+                  <div>
+                    <p className="text-lg font-bold text-brand-text group-hover:text-brand-accent transition-colors">{project.title}</p>
+                    <p className="text-xs text-brand-muted mt-1 line-clamp-2">{project.techStack?.join(' • ')}</p>
+                  </div>
                 </div>
               )}
             </div>

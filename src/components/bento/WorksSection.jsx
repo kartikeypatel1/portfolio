@@ -1,59 +1,7 @@
 import React, { useState } from 'react';
-import { FiArrowUpRight } from 'react-icons/fi';
-import storyStudioImg from '../../assets/storyStudio.png';
-import calculatorImg from '../../assets/calculator.png';
-import razorpayImg from '../../assets/razorpay.png';
-import gitpetImg from '../../assets/gitpet.png';
-import portfolioGridImg from '../../assets/portfoliogrid.png';
+import { FiArrowUpRight, FiGithub } from 'react-icons/fi';
+import { projects } from '../../data/projects';
 import ProjectModal from '../ProjectModal';
-
-const projects = [
-  {
-    title: 'GitPet',
-    category: 'VS Code Extension',
-    description: 'A virtual pet extension for VS Code that lives in your sidebar and grows as you code and make Git commits.',
-    image: gitpetImg,
-    techStack: ['TypeScript', 'VS Code API', 'CSS'],
-    codeLink: 'https://github.com/kartikeypatel1/gitpet',
-    liveDemoLink: 'https://github.com/kartikeypatel1/gitpet'
-  },
-  {
-    title: 'StoryStudio',
-    category: 'AI Web App',
-    description: 'AI-powered storytelling platform, multi-scene narrative generation with AI illustrations. React, Node.js, MongoDB, Express, Tailwind CSS.',
-    image: storyStudioImg,
-    techStack: ['React', 'Node.js', 'MongoDB', 'Express', 'Tailwind CSS'],
-    codeLink: '#',
-    liveDemoLink: '#'
-  },
-  {
-    title: 'CalcPro',
-    category: 'Web App',
-    description: 'Interactive multi-operation calculator web app with clean UI. React, Tailwind.',
-    image: calculatorImg,
-    techStack: ['React', 'Tailwind CSS', 'JavaScript'],
-    codeLink: '#',
-    liveDemoLink: '#'
-  },
-  {
-    title: 'RazorPay Clone',
-    category: 'Landing Page',
-    description: 'Responsive landing page clone replicating Razorpay\'s UI, reusable Tailwind components. HTML, Tailwind CSS.',
-    image: razorpayImg,
-    techStack: ['HTML', 'Tailwind CSS'],
-    codeLink: '#',
-    liveDemoLink: '#'
-  },
-  {
-    title: 'Portfolio Grid',
-    category: 'Web Design',
-    description: 'Dark-themed bento-grid developer portfolio built with React, Vite, and Tailwind CSS.',
-    image: portfolioGridImg,
-    techStack: ['React', 'Vite', 'Tailwind CSS'],
-    codeLink: 'https://github.com/kartikeypatel1/portfolio',
-    liveDemoLink: 'https://kartikeypatell.netlify.app/'
-  }
-];
 
 export default function WorksSection() {
   const [selectedProject, setSelectedProject] = useState(null);
@@ -71,9 +19,23 @@ export default function WorksSection() {
           <div key={idx} onClick={() => setSelectedProject(project)} className="group cursor-pointer bg-brand-surface border border-brand-border rounded-3xl p-6 transition-colors duration-200 hover:bg-brand-surface-hover hover:border-brand-text/20 overflow-hidden flex flex-col justify-between min-h-[300px]">
             <div className="mb-6 h-40 bg-brand-border rounded-xl flex items-center justify-center overflow-hidden">
               {project.image ? (
-                <img src={project.image} alt={project.title} className="w-full h-full object-cover" />
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover"
+                />
               ) : (
-                <span className="text-brand-muted text-xs">{project.title} Preview</span>
+                <div className={`w-full h-full bg-gradient-to-br ${project.accent || 'from-brand-accent/20 to-transparent'} bg-brand-bg p-4 flex flex-col justify-between`}>
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-bold tracking-widest uppercase px-2 py-0.5 rounded-full bg-brand-surface border border-brand-border text-brand-muted">
+                      {project.category}
+                    </span>
+                    <FiGithub className="text-brand-muted group-hover:text-brand-accent transition-colors" />
+                  </div>
+                  <p className="text-xs text-brand-muted line-clamp-2">{project.techStack?.join(' • ')}</p>
+                </div>
               )}
             </div>
 
@@ -90,10 +52,10 @@ export default function WorksSection() {
         ))}
       </div>
 
-      <ProjectModal 
-        isOpen={!!selectedProject} 
-        onClose={() => setSelectedProject(null)} 
-        project={selectedProject} 
+      <ProjectModal
+        isOpen={!!selectedProject}
+        onClose={() => setSelectedProject(null)}
+        project={selectedProject}
       />
     </section>
   );

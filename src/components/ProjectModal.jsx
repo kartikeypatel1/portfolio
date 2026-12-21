@@ -38,9 +38,17 @@ export default function ProjectModal({ isOpen, onClose, project }) {
             {/* Image Banner */}
             <div className="w-full h-48 sm:h-64 bg-brand-border rounded-2xl mb-6 flex items-center justify-center overflow-hidden">
               {project.image ? (
-                <img src={project.image} alt={project.title} className="w-full h-full object-cover" />
+                <img src={project.image} alt={project.title} decoding="async" className="w-full h-full object-cover" />
               ) : (
-                <span className="text-brand-muted text-sm">{project.title} Preview</span>
+                <div className={`w-full h-full bg-gradient-to-br ${project.accent || 'from-brand-accent/20 to-transparent'} bg-brand-bg p-6 flex flex-col justify-between`}>
+                  <span className="text-xs font-bold tracking-widest uppercase px-3 py-1 rounded-full bg-brand-surface border border-brand-border text-brand-muted w-fit">
+                    {project.category}
+                  </span>
+                  <div className="flex items-center justify-between">
+                    <span className="text-xl font-bold text-brand-text">{project.title}</span>
+                    <FiGithub className="text-2xl text-brand-accent" />
+                  </div>
+                </div>
               )}
             </div>
 

@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import BentoCard from '../components/bento/BentoCard';
-import { FiCode, FiServer, FiCpu, FiLayout } from 'react-icons/fi';
+import { FiCode, FiServer, FiCpu, FiBarChart2 } from 'react-icons/fi';
 import SocialCard from '../components/bento/SocialCard';
 import CTACard from '../components/bento/CTACard';
 import HireMeCard from '../components/bento/HireMeCard';
@@ -24,16 +24,16 @@ export default function Services() {
         {/* Left Sidebar Menu Style */}
         <BentoCard className="col-span-1 flex flex-col justify-center space-y-12">
           <div className="flex items-center gap-6">
-            <FiLayout className="text-3xl text-brand-muted" />
-            <span className="text-sm font-bold tracking-widest text-brand-text uppercase">Frontend</span>
+            <FiBarChart2 className="text-3xl text-brand-muted" />
+            <span className="text-sm font-bold tracking-widest text-brand-text uppercase">Data Analytics & BI</span>
           </div>
           <div className="flex items-center gap-6">
             <FiServer className="text-3xl text-brand-muted" />
-            <span className="text-sm font-bold tracking-widest text-brand-text uppercase">Backend</span>
+            <span className="text-sm font-bold tracking-widest text-brand-text uppercase">Backend & Databases</span>
           </div>
           <div className="flex items-center gap-6">
             <FiCode className="text-3xl text-brand-muted" />
-            <span className="text-sm font-bold tracking-widest text-brand-text uppercase">Full-Stack</span>
+            <span className="text-sm font-bold tracking-widest text-brand-text uppercase">Full-Stack Web</span>
           </div>
           <div className="flex items-center gap-6">
             <FiCpu className="text-3xl text-brand-muted" />
@@ -44,27 +44,27 @@ export default function Services() {
         {/* Right Content Cards */}
         <div className="col-span-1 lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
           <BentoCard>
-            <h3 className="text-sm font-bold tracking-widest text-brand-text uppercase mb-4">Frontend</h3>
+            <h3 className="text-sm font-bold tracking-widest text-brand-text uppercase mb-4">Data Analytics & BI</h3>
             <p className="text-brand-muted text-sm leading-relaxed">
-              Crafting responsive, accessible, and highly interactive user interfaces using React.js and Tailwind CSS. Focus on fluid animations and perfect layouts.
+              Building interactive Power BI dashboards, DAX measures, Power Query transformations, and Excel/Python EDA workflows for actionable KPI reporting.
             </p>
           </BentoCard>
           <BentoCard>
-            <h3 className="text-sm font-bold tracking-widest text-brand-text uppercase mb-4">Backend</h3>
+            <h3 className="text-sm font-bold tracking-widest text-brand-text uppercase mb-4">Backend & Databases</h3>
             <p className="text-brand-muted text-sm leading-relaxed">
-              Building robust APIs and server-side logic using Node.js and Express. Ensuring secure and scalable data flow.
+              Designing robust REST APIs and managing relational & NoSQL databases using Node.js, Express, PostgreSQL, and MongoDB.
             </p>
           </BentoCard>
           <BentoCard>
-            <h3 className="text-sm font-bold tracking-widest text-brand-text uppercase mb-4">Full-Stack</h3>
+            <h3 className="text-sm font-bold tracking-widest text-brand-text uppercase mb-4">Full-Stack Web</h3>
             <p className="text-brand-muted text-sm leading-relaxed">
-              End-to-end development integrating modern frontends with powerful databases (MongoDB, PostgreSQL) for seamless, full-featured web applications.
+              End-to-end development integrating responsive React & Tailwind CSS frontends with scalable backends for seamless web applications.
             </p>
           </BentoCard>
           <BentoCard>
             <h3 className="text-sm font-bold tracking-widest text-brand-text uppercase mb-4">AI Integration</h3>
             <p className="text-brand-muted text-sm leading-relaxed">
-              Incorporating LLMs and AI workflows into web apps (like StoryStudio) to create smart, generative, and personalized user experiences.
+              Incorporating LLMs and AI workflows into web apps (like StoryStudio and InterviewAI) to create smart, generative, and personalized user experiences.
             </p>
           </BentoCard>
         </div>
@@ -74,9 +74,9 @@ export default function Services() {
           <h3 className="text-xl font-bold tracking-widest text-brand-text uppercase mb-8">Technical Skills</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div>
-              <h4 className="text-sm font-bold tracking-widest text-brand-muted uppercase mb-4">Languages</h4>
+              <h4 className="text-sm font-bold tracking-widest text-brand-muted uppercase mb-4">Languages & Databases</h4>
               <div className="flex flex-wrap gap-2">
-                {['C++', 'C', 'Python', 'JavaScript', 'SQL'].map(skill => (
+                {['SQL', 'Python', 'C++', 'JavaScript', 'C', 'PostgreSQL', 'MongoDB'].map(skill => (
                   <span key={skill} className="px-3 py-1 text-xs font-medium bg-brand-surface-hover border border-brand-border rounded-full text-brand-text">
                     {skill}
                   </span>
@@ -84,9 +84,9 @@ export default function Services() {
               </div>
             </div>
             <div>
-              <h4 className="text-sm font-bold tracking-widest text-brand-muted uppercase mb-4">Developer Tools</h4>
+              <h4 className="text-sm font-bold tracking-widest text-brand-muted uppercase mb-4">Data Analytics & BI</h4>
               <div className="flex flex-wrap gap-2">
-                {['VS Code', 'Git', 'Github', 'Figma', 'Canva', 'Netlify', 'Vercel', 'Nodemon', 'Postman', 'Render'].map(skill => (
+                {['Power BI', 'Power Query', 'DAX', 'Pandas', 'NumPy', 'Matplotlib', 'Excel (Pivot, XLOOKUP)', 'EDA', 'KPI Tracking', 'Data Modeling'].map(skill => (
                   <span key={skill} className="px-3 py-1 text-xs font-medium bg-brand-surface-hover border border-brand-border rounded-full text-brand-text">
                     {skill}
                   </span>
@@ -94,9 +94,9 @@ export default function Services() {
               </div>
             </div>
             <div>
-              <h4 className="text-sm font-bold tracking-widest text-brand-muted uppercase mb-4">Technologies & Frameworks</h4>
+              <h4 className="text-sm font-bold tracking-widest text-brand-muted uppercase mb-4">Web & Developer Tools</h4>
               <div className="flex flex-wrap gap-2">
-                {['ReactJS', 'Redux', 'NodeJS', 'ExpressJS', 'MongoDB', 'HTML', 'TailwindCSS', 'React Router', 'Dialogflow', 'CSS'].map(skill => (
+                {['ReactJS', 'Redux', 'NodeJS', 'ExpressJS', 'TailwindCSS', 'HTML', 'Git', 'GitHub', 'VS Code', 'Postman', 'Figma', 'Vercel', 'Netlify'].map(skill => (
                   <span key={skill} className="px-3 py-1 text-xs font-medium bg-brand-surface-hover border border-brand-border rounded-full text-brand-text">
                     {skill}
                   </span>

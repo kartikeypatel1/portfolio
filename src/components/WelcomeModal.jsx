@@ -2,8 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { FiX, FiMail, FiGithub, FiLinkedin } from 'react-icons/fi';
-import profileImg from '../assets/image.png';
-import profileHoverImg from '../assets/IMG_20260706_033702107_HDR.jpg';
+import profileImg from '../assets/profile.webp';
+import profileHoverImg from '../assets/profile-hover.webp';
 
 export default function WelcomeModal() {
   const [isOpen, setIsOpen] = useState(false);
@@ -64,14 +64,14 @@ export default function WelcomeModal() {
 
             {/* Profile Image Avatar */}
             <div className="relative w-24 h-24 rounded-full bg-gradient-to-br from-brand-border to-brand-surface-hover mb-6 border-4 border-brand-bg shadow-inner overflow-hidden group/pic">
-              <img src={profileImg} alt="Kartikey Patel" className="absolute inset-0 w-full h-full object-cover transition-opacity duration-500" />
-              <img src={profileHoverImg} alt="Kartikey Patel Colored" className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover/pic:opacity-100 transition-opacity duration-500" />
+              <img src={profileImg} alt="Kartikey Patel" decoding="async" className="absolute inset-0 w-full h-full object-cover transition-opacity duration-500" />
+              <img src={profileHoverImg} alt="Kartikey Patel Colored" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover/pic:opacity-100 transition-opacity duration-500" />
             </div>
 
             {/* Greeting */}
             <h2 className="text-3xl font-bold text-brand-text mb-2">Hi, I'm Kartikey.</h2>
             <p className="text-brand-muted text-sm mb-8 leading-relaxed px-4">
-              I'm a full-stack developer passionate about building beautiful, AI-powered web experiences. Welcome to my digital space!
+              I'm a Data Analyst & Full-Stack Developer building BI dashboards with SQL, Python, & Power BI alongside AI-powered web apps. Welcome!
             </p>
 
             {/* Action Buttons */}
