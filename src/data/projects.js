@@ -1,9 +1,3 @@
-import storyStudioImg from '../assets/storyStudio.webp';
-import calculatorImg from '../assets/calculator.webp';
-import razorpayImg from '../assets/razorpay.webp';
-import portfolioGridImg from '../assets/portfoliogrid.webp';
-import gitpetImg from '../assets/gitpet.webp';
-
 export const projects = [
   {
     title: 'Credit Card Financial Dashboard',
@@ -65,7 +59,8 @@ export const projects = [
     category: 'VS Code Extension',
     description:
       'A virtual pet extension for VS Code that lives in your sidebar and grows as you code and make Git commits.',
-    image: gitpetImg,
+    image: null,
+    accent: 'from-lime-500/20 via-green-500/10 to-transparent',
     techStack: ['TypeScript', 'VS Code API', 'CSS'],
     codeLink: 'https://github.com/kartikeypatel1/gitpet',
     liveDemoLink: 'https://github.com/kartikeypatel1/gitpet',
@@ -75,7 +70,8 @@ export const projects = [
     category: 'AI Web App',
     description:
       'AI-powered storytelling platform, multi-scene narrative generation with AI illustrations. React, Node.js, MongoDB, Express, Tailwind CSS. Feb 2026.',
-    image: storyStudioImg,
+    image: null,
+    accent: 'from-indigo-500/20 via-fuchsia-500/10 to-transparent',
     techStack: ['React', 'Node.js', 'MongoDB', 'Express', 'Tailwind CSS'],
     codeLink: 'https://github.com/kartikeypatel1/StoryStudio',
     liveDemoLink: 'https://text-to-story-generator-sepia.vercel.app/',
@@ -85,7 +81,8 @@ export const projects = [
     category: 'Web App',
     description:
       'Interactive multi-operation calculator web app with clean UI. React, Tailwind. Mar 2026.',
-    image: calculatorImg,
+    image: null,
+    accent: 'from-cyan-500/20 via-teal-500/10 to-transparent',
     techStack: ['React', 'Tailwind CSS', 'JavaScript'],
     codeLink: 'https://github.com/kartikeypatel1/CalcPro',
     liveDemoLink: 'https://advanced-calcpro.netlify.app/',
@@ -95,7 +92,8 @@ export const projects = [
     category: 'Landing Page',
     description:
       "Responsive landing page clone replicating Razorpay's UI, reusable Tailwind components. HTML, Tailwind CSS. Jul 2025.",
-    image: razorpayImg,
+    image: null,
+    accent: 'from-blue-500/20 via-indigo-500/10 to-transparent',
     techStack: ['HTML', 'Tailwind CSS'],
     codeLink: 'https://github.com/kartikeypatel1/RazorPayClone_using_Tailwind',
     liveDemoLink: 'https://razorpayy-clonee.netlify.app/',
@@ -105,7 +103,8 @@ export const projects = [
     category: 'Web Design',
     description:
       'Dark-themed bento-grid developer portfolio built with React, Vite, and Tailwind CSS.',
-    image: portfolioGridImg,
+    image: null,
+    accent: 'from-slate-400/20 via-zinc-500/10 to-transparent',
     techStack: ['React', 'Vite', 'Tailwind CSS'],
     codeLink: 'https://github.com/kartikeypatel1/portfolio',
     liveDemoLink: 'https://kartikeypatell.netlify.app/',
